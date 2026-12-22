@@ -1,0 +1,229 @@
+rw / fair: 6 threads
+
+[   0.007s] R2   work                    working   
+[   0.008s] R1   work                    working   
+[   0.008s] R3   work                    working   
+[   0.008s] R4   work                    working   
+[   0.008s] W1   work                    working   
+[   0.009s] W2   work                    working   
+[   0.690s] R3   wait        queue       waiting   
+[   0.690s] R3   acquire     queue       waiting   
+[   0.690s] R3   wait        rmutex      waiting   
+[   0.691s] R3   acquire     rmutex      waiting   
+[   0.691s] R3   increment   read_count  waiting   read_count = 1
+[   0.691s] R3   wait        resource    waiting   
+[   0.692s] R3   acquire     resource    waiting   
+[   0.692s] R3   post        rmutex      waiting   
+[   0.692s] R3   post        queue       waiting   
+[   0.692s] R3   read_start  data        critical  version 0
+[   0.758s] R1   wait        queue       waiting   
+[   0.758s] R1   acquire     queue       waiting   
+[   0.759s] R1   wait        rmutex      waiting   
+[   0.759s] R1   acquire     rmutex      waiting   
+[   0.759s] R1   increment   read_count  waiting   read_count = 2
+[   0.759s] R1   post        rmutex      waiting   
+[   0.759s] R1   post        queue       waiting   
+[   0.759s] R1   read_start  data        critical  version 0
+[   0.849s] R4   wait        queue       waiting   
+[   0.849s] R4   acquire     queue       waiting   
+[   0.850s] R4   wait        rmutex      waiting   
+[   0.850s] R4   acquire     rmutex      waiting   
+[   0.850s] R4   increment   read_count  waiting   read_count = 3
+[   0.850s] R4   post        rmutex      waiting   
+[   0.851s] R4   post        queue       waiting   
+[   0.851s] R4   read_start  data        critical  version 0
+[   0.852s] R2   wait        queue       waiting   
+[   0.852s] R2   acquire     queue       waiting   
+[   0.852s] R2   wait        rmutex      waiting   
+[   0.853s] R2   acquire     rmutex      waiting   
+[   0.853s] R2   increment   read_count  waiting   read_count = 4
+[   0.853s] R2   post        rmutex      waiting   
+[   0.853s] R2   post        queue       waiting   
+[   0.853s] R2   read_start  data        critical  version 0
+[   1.084s] W1   wait        queue       waiting   
+[   1.084s] W1   acquire     queue       waiting   
+[   1.085s] W1   wait        resource    waiting   
+[   1.110s] W2   wait        queue       waiting   
+[   1.325s] R1   read_end    data        exiting   
+[   1.325s] R1   wait        rmutex      exiting   
+[   1.326s] R1   acquire     rmutex      exiting   
+[   1.326s] R1   decrement   read_count  exiting   read_count = 3
+[   1.326s] R1   post        rmutex      exiting   
+[   1.326s] R1   work                    working   
+[   1.445s] R3   read_end    data        exiting   
+[   1.446s] R3   wait        rmutex      exiting   
+[   1.446s] R3   acquire     rmutex      exiting   
+[   1.446s] R3   decrement   read_count  exiting   read_count = 2
+[   1.447s] R3   post        rmutex      exiting   
+[   1.447s] R3   work                    working   
+[   1.558s] R2   read_end    data        exiting   
+[   1.559s] R2   wait        rmutex      exiting   
+[   1.559s] R2   acquire     rmutex      exiting   
+[   1.559s] R2   decrement   read_count  exiting   read_count = 1
+[   1.559s] R2   post        rmutex      exiting   
+[   1.559s] R2   work                    working   
+[   1.607s] R4   read_end    data        exiting   
+[   1.607s] R4   wait        rmutex      exiting   
+[   1.607s] R4   acquire     rmutex      exiting   
+[   1.607s] R4   decrement   read_count  exiting   read_count = 0
+[   1.608s] R4   post        resource    exiting   
+[   1.608s] R4   post        rmutex      exiting   
+[   1.608s] R4   work                    working   
+[   1.608s] W1   acquire     resource    waiting   
+[   1.609s] W1   post        queue       waiting   
+[   1.609s] W1   write_start data        critical  version 1
+[   1.610s] W2   acquire     queue       waiting   
+[   1.610s] W2   wait        resource    waiting   
+[   2.236s] R3   wait        queue       waiting   
+[   2.446s] W1   write_end   data        exiting   
+[   2.446s] W1   post        resource    exiting   
+[   2.446s] W2   acquire     resource    waiting   
+[   2.446s] W2   post        queue       waiting   
+[   2.446s] W2   write_start data        critical  version 2
+[   2.446s] R3   acquire     queue       waiting   
+[   2.447s] R3   wait        rmutex      waiting   
+[   2.447s] R3   acquire     rmutex      waiting   
+[   2.447s] R3   increment   read_count  waiting   read_count = 1
+[   2.447s] R3   wait        resource    waiting   
+[   2.447s] W1   work                    working   
+[   2.767s] R1   wait        queue       waiting   
+[   2.926s] R2   wait        queue       waiting   
+[   2.968s] R4   wait        queue       waiting   
+[   3.127s] W1   wait        queue       waiting   
+[   3.277s] W2   write_end   data        exiting   
+[   3.278s] W2   post        resource    exiting   
+[   3.278s] W2   work                    working   
+[   3.278s] R3   acquire     resource    waiting   
+[   3.278s] R3   post        rmutex      waiting   
+[   3.278s] R3   post        queue       waiting   
+[   3.278s] R3   read_start  data        critical  version 2
+[   3.279s] R1   acquire     queue       waiting   
+[   3.279s] R1   wait        rmutex      waiting   
+[   3.279s] R1   acquire     rmutex      waiting   
+[   3.279s] R1   increment   read_count  waiting   read_count = 2
+[   3.279s] R1   post        rmutex      waiting   
+[   3.279s] R1   post        queue       waiting   
+[   3.279s] R1   read_start  data        critical  version 2
+[   3.279s] R2   acquire     queue       waiting   
+[   3.279s] R2   wait        rmutex      waiting   
+[   3.280s] R2   acquire     rmutex      waiting   
+[   3.289s] R2   increment   read_count  waiting   read_count = 3
+[   3.289s] R2   post        rmutex      waiting   
+[   3.290s] R2   post        queue       waiting   
+[   3.290s] R2   read_start  data        critical  version 2
+[   3.290s] R4   acquire     queue       waiting   
+[   3.290s] R4   wait        rmutex      waiting   
+[   3.290s] R4   acquire     rmutex      waiting   
+[   3.290s] R4   increment   read_count  waiting   read_count = 4
+[   3.290s] R4   post        rmutex      waiting   
+[   3.291s] R4   post        queue       waiting   
+[   3.291s] R4   read_start  data        critical  version 2
+[   3.291s] W1   acquire     queue       waiting   
+[   3.291s] W1   wait        resource    waiting   
+[   3.756s] R3   read_end    data        exiting   
+[   3.757s] R3   wait        rmutex      exiting   
+[   3.757s] R3   acquire     rmutex      exiting   
+[   3.757s] R3   decrement   read_count  exiting   read_count = 3
+[   3.757s] R3   post        rmutex      exiting   
+[   3.757s] R3   work                    working   
+[   3.876s] W2   wait        queue       waiting   
+[   4.048s] R4   read_end    data        exiting   
+[   4.049s] R4   wait        rmutex      exiting   
+[   4.049s] R4   acquire     rmutex      exiting   
+[   4.049s] R4   decrement   read_count  exiting   read_count = 2
+[   4.049s] R4   post        rmutex      exiting   
+[   4.049s] R4   work                    working   
+[   4.050s] R2   read_end    data        exiting   
+[   4.050s] R2   wait        rmutex      exiting   
+[   4.050s] R2   acquire     rmutex      exiting   
+[   4.050s] R2   decrement   read_count  exiting   read_count = 1
+[   4.051s] R2   post        rmutex      exiting   
+[   4.051s] R2   work                    working   
+[   4.133s] R1   read_end    data        exiting   
+[   4.133s] R1   wait        rmutex      exiting   
+[   4.133s] R1   acquire     rmutex      exiting   
+[   4.134s] R1   decrement   read_count  exiting   read_count = 0
+[   4.134s] R1   post        resource    exiting   
+[   4.134s] R1   post        rmutex      exiting   
+[   4.134s] R1   work                    working   
+[   4.134s] W1   acquire     resource    waiting   
+[   4.135s] W1   post        queue       waiting   
+[   4.135s] W1   write_start data        critical  version 3
+[   4.135s] W2   acquire     queue       waiting   
+[   4.135s] W2   wait        resource    waiting   
+[   4.633s] R2   wait        queue       waiting   
+[   4.835s] W1   write_end   data        exiting   
+[   4.835s] W1   post        resource    exiting   
+[   4.836s] W1   work                    working   
+[   4.836s] W2   acquire     resource    waiting   
+[   4.836s] W2   post        queue       waiting   
+[   4.837s] W2   write_start data        critical  version 4
+[   4.837s] R2   acquire     queue       waiting   
+[   4.837s] R2   wait        rmutex      waiting   
+[   4.837s] R2   acquire     rmutex      waiting   
+[   4.837s] R2   increment   read_count  waiting   read_count = 1
+[   4.837s] R2   wait        resource    waiting   
+[   4.838s] R3   wait        queue       waiting   
+[   5.356s] R1   wait        queue       waiting   
+[   5.356s] W2   write_end   data        exiting   
+[   5.356s] W2   post        resource    exiting   
+[   5.357s] W2   work                    working   
+[   5.357s] R2   acquire     resource    waiting   
+[   5.357s] R2   post        rmutex      waiting   
+[   5.357s] R2   post        queue       waiting   
+[   5.357s] R2   read_start  data        critical  version 4
+[   5.357s] R3   acquire     queue       waiting   
+[   5.358s] R3   wait        rmutex      waiting   
+[   5.358s] R3   acquire     rmutex      waiting   
+[   5.358s] R3   increment   read_count  waiting   read_count = 2
+[   5.358s] R3   post        rmutex      waiting   
+[   5.358s] R3   post        queue       waiting   
+[   5.358s] R3   read_start  data        critical  version 4
+[   5.358s] R1   acquire     queue       waiting   
+[   5.358s] R1   wait        rmutex      waiting   
+[   5.358s] R1   acquire     rmutex      waiting   
+[   5.358s] R1   increment   read_count  waiting   read_count = 3
+[   5.359s] R1   post        rmutex      waiting   
+[   5.359s] R1   post        queue       waiting   
+[   5.359s] R1   read_start  data        critical  version 4
+[   5.436s] W1   wait        queue       waiting   
+[   5.436s] W1   acquire     queue       waiting   
+[   5.436s] W1   wait        resource    waiting   
+[   5.517s] R4   wait        queue       waiting   
+[   5.676s] R2   read_end    data        exiting   
+[   5.676s] R2   wait        rmutex      exiting   
+[   5.676s] R2   acquire     rmutex      exiting   
+[   5.676s] R2   decrement   read_count  exiting   read_count = 2
+[   5.676s] R2   post        rmutex      exiting   
+[   5.676s] R2   work                    working   
+[   5.994s] R1   read_end    data        exiting   
+[   5.994s] R1   wait        rmutex      exiting   
+[   5.994s] R1   acquire     rmutex      exiting   
+[   5.994s] R1   decrement   read_count  exiting   read_count = 1
+[   5.995s] R1   post        rmutex      exiting   
+[   5.995s] R1   work                    working   
+[   6.037s] R3   read_end    data        exiting   
+[   6.038s] R3   wait        rmutex      exiting   
+[   6.038s] R3   acquire     rmutex      exiting   
+[   6.038s] R3   decrement   read_count  exiting   read_count = 0
+[   6.038s] R3   post        resource    exiting   
+[   6.038s] R3   post        rmutex      exiting   
+[   6.038s] R3   work                    working   
+[   6.038s] W1   acquire     resource    waiting   
+[   6.038s] W1   post        queue       waiting   
+[   6.039s] W1   write_start data        critical  version 5
+[   6.039s] R4   acquire     queue       waiting   
+[   6.039s] R4   wait        rmutex      waiting   
+[   6.039s] R4   acquire     rmutex      waiting   
+[   6.039s] R4   increment   read_count  waiting   read_count = 1
+[   6.039s] R4   wait        resource    waiting   
+
+Thread Role            Ops  Avg wait (ms)  Max wait (ms)
+R1     reader            3          172.3          512.6
+R2     reader            3          363.2          724.3
+R3     reader            3          521.7         1042.5
+R4     reader            2          315.2          620.2
+W1     writer            3          712.1         1008.0
+W2     writer            2         1148.5         1336.5
+
+Time 6.14 s | 16 critical sections | 2.61 per second | anomalies 0 | deadlock no

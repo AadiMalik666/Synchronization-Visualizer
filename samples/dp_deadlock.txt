@@ -1,0 +1,37 @@
+dp / naive: 5 threads
+
+[   0.010s] Ph1  think                   working   
+[   0.011s] Ph2  think                   working   
+[   0.011s] Ph3  think                   working   
+[   0.012s] Ph4  think                   working   
+[   0.012s] Ph5  think                   working   
+[   1.013s] Ph4  wait        fork4       waiting   
+[   1.013s] Ph3  wait        fork3       waiting   
+[   1.014s] Ph3  acquire     fork3       waiting   
+[   1.014s] Ph3  take        fork3       waiting   
+[   1.014s] Ph2  wait        fork2       waiting   
+[   1.014s] Ph2  acquire     fork2       waiting   
+[   1.014s] Ph2  take        fork2       waiting   
+[   1.015s] Ph1  wait        fork1       waiting   
+[   1.015s] Ph1  acquire     fork1       waiting   
+[   1.015s] Ph1  take        fork1       waiting   
+[   1.015s] Ph5  wait        fork5       waiting   
+[   1.016s] Ph5  acquire     fork5       waiting   
+[   1.016s] Ph5  take        fork5       waiting   
+[   1.016s] Ph4  acquire     fork4       waiting   
+[   1.016s] Ph4  take        fork4       waiting   
+[   1.377s] Ph4  wait        fork5       waiting   
+[   1.378s] Ph1  wait        fork2       waiting   
+[   1.378s] Ph2  wait        fork3       waiting   
+[   1.378s] Ph5  wait        fork1       waiting   
+[   1.378s] Ph3  *** deadlock: Ph1 -> Ph2 -> Ph3 -> Ph4 -> Ph5 -> Ph1
+[   1.378s] Ph3  wait        fork4       waiting   
+
+Thread Role            Ops  Avg wait (ms)  Max wait (ms)
+Ph1    philosopher       0         4126.2         4126.2
+Ph2    philosopher       0         4126.9         4126.9
+Ph3    philosopher       0         4127.5         4127.5
+Ph4    philosopher       0         4127.7         4127.7
+Ph5    philosopher       0         4125.5         4125.5
+
+Time 5.14 s | 0 critical sections | 0.00 per second | anomalies 1 | deadlock YES

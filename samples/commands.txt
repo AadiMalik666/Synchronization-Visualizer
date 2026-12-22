@@ -1,0 +1,6 @@
+# Commands that produced the sample outputs in this folder.
+# Thread timing differs between runs, so the exact order of lines will too.
+build/syncviz pc --duration 6000 --speed 5                    > pc_semaphore.txt
+build/syncviz pc --strategy none --duration 6000 --speed 5    > pc_race_condition.txt
+build/syncviz rw --strategy fair --duration 6000 --speed 5    > rw_fair.txt
+build/syncviz dp --force-deadlock --duration 5000 --speed 5   > dp_deadlock.txt

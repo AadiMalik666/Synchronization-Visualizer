@@ -1,0 +1,22 @@
+[
+ {"name": "PC semaphore, default sizes",       "args": "pc --strategy semaphore", "expect": {"min_ops": 10}},
+ {"name": "PC semaphore, one slot",            "args": "pc --strategy semaphore --capacity 1", "expect": {"min_ops": 4}},
+ {"name": "PC semaphore, full buffer",         "args": "pc --strategy semaphore --a 6 --b 1 --work-a 100", "expect": {"min_ops": 5}},
+ {"name": "PC monitor, default sizes",         "args": "pc --strategy monitor", "expect": {"min_ops": 10}},
+ {"name": "PC monitor, one slot",              "args": "pc --strategy monitor --capacity 1", "expect": {"min_ops": 4}},
+ {"name": "PC monitor, 8 + 8 threads",         "args": "pc --strategy monitor --a 8 --b 8 --work-a 100 --work-b 100 --cs 100", "expect": {"min_ops": 20}},
+ {"name": "PC unsynchronized shows races",     "args": "pc --strategy none --work-a 300 --work-b 300", "expect": {"races": true}},
+ {"name": "RW readers preference",             "args": "rw --strategy readers-pref", "expect": {"min_ops": 8, "shared_reading": true}},
+ {"name": "RW writers preference",             "args": "rw --strategy writers-pref", "expect": {"min_ops": 8}},
+ {"name": "RW fair queue",                     "args": "rw --strategy fair", "expect": {"min_ops": 8}},
+ {"name": "RW readers starve the writer",      "args": "rw --strategy readers-pref --a 8 --b 1 --work-a 100 --cs 1000", "expect": {"starved": "writer"}},
+ {"name": "RW fair queue: writer gets in",     "args": "rw --strategy fair --a 8 --b 1 --work-a 100 --cs 1000", "expect": {"everyone": true}},
+ {"name": "RW writers starve the readers",     "args": "rw --strategy writers-pref --a 2 --b 8 --work-a 1500 --work-b 100 --cs 1000", "expect": {"starved": "reader"}},
+ {"name": "DP naive deadlocks",                "args": "dp --strategy naive --force-deadlock", "expect": {"deadlock": true}},
+ {"name": "DP naive, 2 philosophers",          "args": "dp --strategy naive --a 2 --force-deadlock", "expect": {"deadlock": true}},
+ {"name": "DP ordered, same start",            "args": "dp --strategy ordered --force-deadlock", "expect": {"min_ops": 5}},
+ {"name": "DP waiter, same start",             "args": "dp --strategy waiter --force-deadlock", "expect": {"min_ops": 5}},
+ {"name": "DP monitor, same start",            "args": "dp --strategy monitor --force-deadlock", "expect": {"min_ops": 5}},
+ {"name": "DP monitor, 8 philosophers",        "args": "dp --strategy monitor --a 8", "expect": {"min_ops": 8}},
+ {"name": "DP waiter, 2 philosophers",         "args": "dp --strategy waiter --a 2", "expect": {"min_ops": 3}}
+]
